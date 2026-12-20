@@ -1,0 +1,16 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/commande_form_titre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_nouvelle_commande" android:textColor="@color/navy" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/ui_nom_du_client" android:textStyle="bold" />
+        <EditText android:id="@+id/commande_nom" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="name" android:hint="@string/ui_nom_du_client" android:inputType="textPersonName" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_telephone" android:textStyle="bold" />
+        <EditText android:id="@+id/commande_telephone" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="phone" android:hint="@string/ui_telephone_du_client" android:inputType="phone" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_adresse_de_livraison" android:textStyle="bold" />
+        <EditText android:id="@+id/commande_adresse" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="postalAddress" android:hint="@string/ui_adresse" android:inputType="textPostalAddress" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_description" android:textStyle="bold" />
+        <EditText android:id="@+id/commande_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:hint="@string/ui_description" android:importantForAutofill="no" android:inputType="textMultiLine" android:minLines="2" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/ui_livreur_affecte" android:textStyle="bold" />
+        <Spinner android:id="@+id/commande_livreur" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/commande_enregistrer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ui_enregistrer" />
+    </LinearLayout>
+</ScrollView>

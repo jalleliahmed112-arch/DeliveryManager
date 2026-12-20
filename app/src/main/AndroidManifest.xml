@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ProjetMobile">
+        <activity android:name=".LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".InscriptionClientActivity" android:exported="false" />
+        <activity android:name=".InscriptionLivreurActivity" android:exported="false" />
+        <activity android:name=".ClientsActivity" android:exported="false" />
+        <activity android:name=".ClientDashboardActivity" android:exported="false" />
+        <activity android:name=".CommandesClientActivity" android:exported="false" />
+        <activity android:name=".NouvelleCommandeClientActivity" android:exported="false" />
+        <activity android:name=".DetailCommandeClientActivity" android:exported="false" />
+        <activity android:name=".LivreurDashboardActivity" android:exported="false" />
+        <activity android:name=".DetailCommandeLivreurActivity" android:exported="false" />
+        <activity android:name=".CommandeActivity" android:exported="false" />
+        <activity android:name=".AjouterCommandeActivity" android:exported="false" />
+        <activity android:name=".DetailCommandeActivity" android:exported="false" />
+        <activity android:name=".LivreurActivity" android:exported="false" />
+        <activity android:name=".AjouterLivreurActivity" android:exported="false" />
+        <activity android:name=".HistoriqueActivity" android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+    </application>
+
+</manifest>

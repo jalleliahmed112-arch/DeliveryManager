@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page_background" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/navy" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_tableau_de_bord" android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_vue_generale_de_l_activite" android:textColor="@color/white" />
+    </LinearLayout>
+    <TextView android:id="@+id/dashboard_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:textColor="@color/red" android:visibility="gone" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="10dp">
+        <TextView android:id="@+id/dashboard_total" android:layout_width="0dp" android:layout_height="88dp" android:layout_margin="5dp" android:layout_weight="1" android:background="@color/white" android:gravity="center" android:text="@string/ui_commandes_n0" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/dashboard_active" android:layout_width="0dp" android:layout_height="88dp" android:layout_margin="5dp" android:layout_weight="1" android:background="@color/white" android:gravity="center" android:text="@string/ui_en_livraison_n0" android:textColor="@color/orange" android:textSize="16sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="10dp">
+        <TextView android:id="@+id/dashboard_done" android:layout_width="0dp" android:layout_height="88dp" android:layout_margin="5dp" android:layout_weight="1" android:background="@color/white" android:gravity="center" android:text="@string/ui_terminees_n0" android:textColor="@color/teal" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/dashboard_waiting" android:layout_width="0dp" android:layout_height="88dp" android:layout_margin="5dp" android:layout_weight="1" android:background="@color/white" android:gravity="center" android:text="@string/ui_en_attente_n0" android:textColor="@color/red" android:textSize="16sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:background="@color/white" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_actions_rapides" android:textColor="@color/navy" android:textSize="18sp" android:textStyle="bold" />
+        <Button android:id="@+id/dashboard_ajouter" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_nouvelle_commande_2" />
+        <Button android:id="@+id/dashboard_commandes" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_consulter_les_commandes" />
+        <Button android:id="@+id/dashboard_livreurs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_gerer_les_livreurs" />
+        <Button android:id="@+id/dashboard_clients" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_clients" />
+        <Button android:id="@+id/dashboard_historique" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_historique" />
+        <Button android:id="@+id/dashboard_logout" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_deconnexion" />
+    </LinearLayout>
+</LinearLayout>

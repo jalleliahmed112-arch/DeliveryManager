@@ -1,0 +1,239 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasRole(role) {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.role == role
+        && get(userPath(request.auth.uid)).data.active == true;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isClient() {
+      return hasRole('client');
+    }
+
+    function isLivreur() {
+      return hasRole('livreur');
+    }
+
+    function hasRoleAfter(uid, role) {
+      return signedIn()
+        && request.auth.uid == uid
+        && existsAfter(userPath(uid))
+        && getAfter(userPath(uid)).data.role == role;
+    }
+
+    function validClientProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'role', 'nomComplet', 'telephone', 'adresse', 'email', 'active'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'role', 'nomComplet', 'telephone', 'adresse', 'email', 'active'
+        ])
+        && data.uid == uid
+        && data.role == 'client'
+        && data.nomComplet is string
+        && data.telephone is string
+        && data.adresse is string
+        && data.email == request.auth.token.email
+        && data.active == true;
+    }
+
+    function validLivreurRoleProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'role', 'email', 'active'])
+        && data.keys().hasOnly(['uid', 'role', 'email', 'active'])
+        && data.uid == uid
+        && data.role == 'livreur'
+        && data.email == request.auth.token.email
+        && data.active == true;
+    }
+
+    function validLivreurProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'nom', 'telephone', 'email', 'disponibilite', 'active'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'nom', 'telephone', 'email', 'disponibilite', 'active'
+        ])
+        && data.uid == uid
+        && data.uid is string
+        && data.nom is string
+        && data.telephone is string
+        && data.email is string
+        && data.disponibilite in ['Disponible', 'Indisponible']
+        && data.active is bool;
+    }
+
+    function validState(state) {
+      return state in [
+        'En attente',
+        'En préparation',
+        'En cours de livraison',
+        'Livrée',
+        'Annulée'
+      ];
+    }
+
+    function validCommande(data) {
+      return data.keys().hasAll([
+          'reference', 'nomClient', 'telephoneClient', 'adresse', 'description',
+          'date', 'etat', 'livreurId', 'livreurNom'
+        ])
+        && data.keys().hasOnly([
+          'reference', 'nomClient', 'telephoneClient', 'adresse', 'description',
+          'date', 'etat', 'livreurId', 'livreurNom', 'clientUid',
+          'livreurTelephone'
+        ])
+        && data.reference is string
+        && data.nomClient is string
+        && data.telephoneClient is string
+        && data.adresse is string
+        && data.description is string
+        && data.date is string
+        && validState(data.etat)
+        && data.livreurId is string
+        && data.livreurNom is string
+        && (!data.keys().hasAny(['clientUid']) || data.clientUid is string)
+        && (!data.keys().hasAny(['livreurTelephone']) || data.livreurTelephone is string);
+    }
+
+    function validClientCommande(data) {
+      return data.keys().hasAll([
+          'reference', 'nomClient', 'telephoneClient', 'adresse', 'description',
+          'date', 'etat', 'livreurId', 'livreurNom', 'clientUid',
+          'livreurTelephone'
+        ])
+        && data.keys().hasOnly([
+          'reference', 'nomClient', 'telephoneClient', 'adresse', 'description',
+          'date', 'etat', 'livreurId', 'livreurNom', 'clientUid',
+          'livreurTelephone'
+        ])
+        && validCommande(data)
+        && data.clientUid == request.auth.uid
+        && data.nomClient == get(userPath(request.auth.uid)).data.nomComplet
+        && data.telephoneClient == get(userPath(request.auth.uid)).data.telephone
+        && data.etat == 'En attente'
+        && data.livreurId == ''
+        && data.livreurNom == ''
+        && data.livreurTelephone == '';
+    }
+
+    function validCourierStateChange() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etat'])
+        && (
+          (resource.data.etat == 'En préparation'
+            && request.resource.data.etat == 'En cours de livraison')
+          || (resource.data.etat == 'En cours de livraison'
+            && request.resource.data.etat == 'Livrée')
+        );
+    }
+
+    match /users/{userId} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow list: if isAdmin();
+
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && (
+          validClientProfile(request.resource.data, userId)
+          || validLivreurRoleProfile(request.resource.data, userId)
+        );
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(['uid', 'role', 'email', 'active'])
+        && request.resource.data.keys().hasOnly(['uid', 'role', 'email', 'active'])
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'livreur'
+        && request.resource.data.email is string
+        && request.resource.data.active == true;
+
+      allow update: if isAdmin()
+        && resource.data.role in ['client', 'livreur']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
+
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && isClient()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['nomComplet', 'telephone', 'adresse'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.active == resource.data.active;
+
+      allow delete: if false;
+    }
+
+    match /livreurs/{livreurId} {
+      allow read: if isAdmin()
+        || (isLivreur()
+          && resource.data.uid == request.auth.uid
+          && resource.data.active == true);
+
+      allow create: if isAdmin()
+        && livreurId == request.resource.data.uid
+        && validLivreurProfile(request.resource.data, request.resource.data.uid)
+        && exists(userPath(request.resource.data.uid))
+        && get(userPath(request.resource.data.uid)).data.role == 'livreur'
+        && get(userPath(request.resource.data.uid)).data.active == true
+        && request.resource.data.active == true;
+
+      allow create: if signedIn()
+        && livreurId == request.auth.uid
+        && validLivreurProfile(request.resource.data, request.auth.uid)
+        && request.resource.data.active == true
+        && hasRoleAfter(request.auth.uid, 'livreur');
+
+      allow update: if isAdmin()
+        && validLivreurProfile(request.resource.data, resource.data.uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['nom', 'telephone']);
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
+
+      allow update: if isLivreur()
+        && resource.data.uid == request.auth.uid
+        && resource.data.active == true
+        && request.resource.data.active == resource.data.active
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['disponibilite'])
+        && request.resource.data.disponibilite in ['Disponible', 'Indisponible'];
+
+      allow delete: if isAdmin();
+    }
+
+    match /commandes/{commandeId} {
+      allow read: if isAdmin()
+        || (isClient() && resource.data.clientUid == request.auth.uid)
+        || (isLivreur() && resource.data.livreurId == request.auth.uid);
+
+      allow create: if isAdmin() && validCommande(request.resource.data);
+      allow create: if isClient() && validClientCommande(request.resource.data);
+
+      allow update: if isAdmin() && validCommande(request.resource.data);
+      allow update: if isLivreur()
+        && resource.data.livreurId == request.auth.uid
+        && validCourierStateChange();
+
+      allow delete: if isAdmin();
+    }
+  }
+}

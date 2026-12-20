@@ -1,0 +1,75 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_inscription_client_titre"
+            android:textColor="@color/navy"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/client_inscription_nom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="name"
+            android:hint="@string/ui_nom_complet"
+            android:inputType="textPersonName" />
+
+        <EditText
+            android:id="@+id/client_inscription_telephone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="phone"
+            android:hint="@string/ui_telephone"
+            android:inputType="phone" />
+
+        <EditText
+            android:id="@+id/client_inscription_adresse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="postalAddress"
+            android:hint="@string/ui_adresse"
+            android:inputType="textPostalAddress" />
+
+        <EditText
+            android:id="@+id/client_inscription_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="emailAddress"
+            android:hint="@string/ui_email"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/client_inscription_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="newPassword"
+            android:hint="@string/ui_mot_de_passe"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/client_inscription_confirm_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="newPassword"
+            android:hint="@string/ui_confirmer_mot_de_passe"
+            android:inputType="textPassword" />
+
+        <Button
+            android:id="@+id/client_inscription_creer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/ui_creer_mon_compte" />
+    </LinearLayout>
+</ScrollView>

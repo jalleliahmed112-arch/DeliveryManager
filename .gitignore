@@ -1,0 +1,32 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Local configuration and generated files
+.gradle/
+.idea/
+**/build/
+local.properties
+google-services.json
+*.jks
+*.keystore
+.env
+
+
+# Local archives and temporary output
+/tmp/
+*.log
+*.zip
+

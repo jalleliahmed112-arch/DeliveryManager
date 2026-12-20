@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page_background" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_historique" android:textColor="@color/navy" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_livraisons_terminees_et_annulees" />
+    <TextView android:id="@+id/historique_erreur" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/red" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/historique_liste" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</LinearLayout>

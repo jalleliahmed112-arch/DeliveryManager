@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/livreur_form_titre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_ajouter_un_livreur" android:textColor="@color/navy" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ui_nom" android:textStyle="bold" />
+        <EditText android:id="@+id/livreur_nom" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="name" android:hint="@string/ui_nom_du_livreur" android:inputType="textPersonName" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_telephone" android:textStyle="bold" />
+        <EditText android:id="@+id/livreur_telephone" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="phone" android:hint="@string/ui_telephone" android:inputType="phone" />
+        <EditText android:id="@+id/livreur_email" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="emailAddress" android:hint="@string/ui_courier_email_hint" android:inputType="textEmailAddress" />
+        <Button android:id="@+id/livreur_enregistrer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ui_enregistrer" />
+        <Button android:id="@+id/livreur_supprimer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_supprimer_ce_livreur" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
